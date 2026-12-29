@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalIA — No disponible</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .status-page {
+      min-height: 100svh; display: grid; place-items: center; text-align: center;
+      padding: 40px 6%;
+    }
+    .status-page__inner { max-width: 560px; }
+    .status-page h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 18px 0 14px; }
+    .status-page p { color: var(--text-2); font-size: 1.1rem; }
+    .status-page__badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 8px 18px; font-size: 0.9rem; font-weight: 600;
+      background: var(--surface);
+    }
+    .status-page__dot {
+      width: 14px; height: 14px; border-radius: 50%; background: #ef4444;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <main class="status-page">
+    <div class="status-page__inner">
+      <span class="status-page__badge"><span class="status-page__dot"></span> No disponible</span>
+      <h1>Este sitio está sin publicar.</h1>
+      <p>El despliegue de LocalIA ha sido retirado manualmente. Vuelve pronto.</p>
+    </div>
+  </main>
+</body>
+</html>

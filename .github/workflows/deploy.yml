@@ -1,0 +1,75 @@
+name: Deploy landing to GitHub Pages
+
+# Based on the pipeline of Master-s-Thesis-of-Manuel-Galdon:
+# push to main / manual dispatch -> build (validate + stage) -> deploy Pages.
+# This site is fully static (no bundler), so "build" = syntax-check + stage.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Allow the GITHUB_TOKEN to publish to Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One concurrent Pages deployment; don't cancel an in-flight production deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate JS modules (syntax)
+        run: |
+          ok=1
+          for f in js/main.js js/core/*.js js/modules/*.js; do
+            cp "$f" "/tmp/$(basename "$f" .js).mjs"
+            node --check "/tmp/$(basename "$f" .js).mjs" || ok=0
+          done
+          [ "$ok" = 1 ] && echo "All modules OK"
+
+      - name: Stage site
+        run: |
+          mkdir -p _site
+          cp index.html styles.css _site/
+          cp -r js _site/
+          # Maintenance/unpublish pages are promoted to index by their workflows
+          cp maintenance.html unpublish.html _site/ 2>/dev/null || true
+          # Custom 404 for Pages
+          cp 404.html _site/ 2>/dev/null || true
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          # Auto-enable Pages (Source: GitHub Actions) on the first run so the
+          # "Get Pages site failed / Not Found" error can't block the deploy.
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

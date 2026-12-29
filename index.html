@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalIA — Tu inteligencia artificial, en tu máquina</title>
+  <meta name="description" content="Guía para desplegar modelos de lenguaje localmente: cuantización, hardware, privacidad y rendimiento. Sin nube, sin suscripciones, sin telemetría." />
+  <script>
+    // Tema inicial sin flash (FOUC). Misma clave que usa js/modules/theme.js
+    (function () {
+      var t;
+      try { t = localStorage.getItem("dv-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+</head>
+<body>
+
+  <!-- ====== NAV ====== -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="nav__logo">Local<span>IA</span></a>
+      <nav class="nav__links" id="navLinks" aria-label="Principal">
+        <a href="#datos" class="nav__link">Datos</a>
+        <a href="#ciencia" class="nav__link">Cómo funciona</a>
+        <a href="#historia" class="nav__link">Historia</a>
+        <a href="#hardware" class="nav__link">Hardware</a>
+        <a href="#empezar" class="nav__link nav__link--cta">Empezar</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
+        <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ====== HERO ====== -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow reveal">IA local · sin nube · sin suscripciones</p>
+        <h1 class="hero__title reveal reveal--d1">Tu IA no tiene<br />por qué salir de<br />tu casa.</h1>
+        <p class="hero__lede reveal reveal--d2">Los modelos abiertos actuales corren en hardware de consumo. Esto es lo que necesitas saber para desplegarlos: números reales, arquitectura y hardware.</p>
+        <figure class="hero__media reveal reveal--d3">
+          <img
+            src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?q=80&w=1800&auto=format&fit=crop"
+            alt="Red neuronal representada como un cerebro digital sobre un mosaico de datos"
+            width="1800" height="1013" loading="eager" decoding="async" />
+        </figure>
+        <a class="scroll-cue reveal reveal--d3" href="#datos" aria-label="Bajar a los datos">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ====== DATOS ====== -->
+    <section class="section section--gray" id="datos">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Datos</p>
+          <h2>Lo que corre en tu mesa,<br />en números.</h2>
+        </div>
+        <div class="stats">
+          <div class="stat reveal">
+            <p class="stat__num"><span data-count="8">0</span> GB</p>
+            <p class="stat__label">De RAM bastan para un modelo de 7–8 billones de parámetros cuantizado a 4 bits. La cuantización reduce de ~14 GB a ~4,5 GB con una pérdida de calidad apenas perceptible.</p>
+          </div>
+          <div class="stat reveal reveal--d1">
+            <p class="stat__num"><span data-count="0">0</span> bytes</p>
+            <p class="stat__label">De información enviada a terceros. Con inferencia local, el prompt, la respuesta y el contexto nunca salen de tu máquina. Cero telemetría por diseño.</p>
+          </div>
+          <div class="stat reveal reveal--d2">
+            <p class="stat__num"><span data-count="40">0</span>+ t/s</p>
+            <p class="stat__label">De tokens por segundo es alcanzable en un MacBook M-series con modelos de 7B. Más rápido de lo que el cerebro lee: el cuello de botella ya no es el modelo, eres tú.</p>
+          </div>
+          <div class="stat reveal reveal--d3">
+            <p class="stat__num">0 €</p>
+            <p class="stat__label">De coste marginal por token. El hardware se amortiza; después, cada petición solo cuesta electricidad. Frente a las APIs por millón de tokens, el equilibrio llega rápido.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== STATEMENT (siempre invertido, como en Apple) ====== -->
+    <section class="statement">
+      <div class="container statement__inner">
+        <h2 class="reveal">Lo que no sale de tu disco,<br />no se filtra.</h2>
+        <p class="reveal reveal--d1">Cada prompt enviado a una API atraviesa servidores de terceros: logs, retención, políticas de entrenamiento. Con inferencia local, la privacidad no es una configuración, es una propiedad arquitectónica. Tus documentos y conversaciones nunca existen en otra máquina.</p>
+      </div>
+    </section>
+
+    <!-- ====== CIENCIA / CÓMO FUNCIONA ====== -->
+    <section class="section" id="ciencia">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Cómo funciona</p>
+          <h2>Tres ideas que explican<br />todo el resto.</h2>
+        </div>
+
+        <div class="facts">
+          <article class="fact reveal">
+            <p class="fact__num">01</p>
+            <h3>La cuantización comprime pesos, no inteligencia</h3>
+            <p>Un modelo de 7B en float16 ocupa 14 GB. Cuantizado a 4 bits (GGUF Q4_K_M, por ejemplo) ocupa ~4,5 GB y la degradación en benchmarks es mínima. Es el mismo principio que permite el streaming de vídeo: representar números con menos precisión y tolerar la pérdida.</p>
+          </article>
+          <article class="fact reveal reveal--d1">
+            <p class="fact__num">02</p>
+            <h3>El cuello de botella es la memoria, no el cómputo</h3>
+            <p>Generar cada token exige leer <em>todos</em> los pesos del modelo desde la memoria. Por eso la velocidad en inferencia local la marca el ancho de banda (GB/s), no los FLOPS. La memoria unificada de Apple Silicon destaca precisamente en esto: alimenta los pesos a velocidad de vértigo.</p>
+          </article>
+          <article class="fact reveal reveal--d2">
+            <p class="fact__num">03</p>
+            <h3>La ventana de contexto consume más que el modelo</h3>
+            <p>La cache KV (la memoria de trabajo del modelo) crece con la longitud del contexto. Un modelo de 7B con 128k de contexto puede pedir decenas de GB solo en caché. Por eso los despliegues locales reales usan contextos de 8k–32k y atención esparcida: la memoria es el presupuesto de verdad.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== HISTORIA / TIMELINE ====== -->
+    <section class="section section--gray" id="historia">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Historia</p>
+          <h2>De la nube total<br />al bolsillo, en 15 años.</h2>
+        </div>
+        <ol class="timeline">
+          <li class="tl reveal">
+            <p class="tl__year">1950</p>
+            <div class="tl__body">
+              <h3>¿Pueden pensar las máquinas?</h3>
+              <p>Alan Turing publica <em>Computing Machinery and Intelligence</em> y propone el test que lleva su nombre. La pregunta sigue abierta; la ingeniería, no.</p>
+            </div>
+          </li>
+          <li class="tl reveal">
+            <p class="tl__year">2012</p>
+            <div class="tl__body">
+              <h3>AlexNet y la era GPU</h3>
+              <p>Una red convolucional gana ImageNet recortando el error de clasificación casi a la mitad. Demuestra que las GPU de consumo pueden entrenar redes profundas. Nace el deep learning moderno.</p>
+            </div>
+          </li>
+          <li class="tl reveal">
+            <p class="tl__year">2017</p>
+            <div class="tl__body">
+              <h3>Attention is all you need</h3>
+              <p>La arquitectura Transformer elimina la recurrencia y permite paralelizar el entrenamiento a escala masiva. Todo lo que viene después es consecuencia de este paper.</p>
+            </div>
+          </li>
+          <li class="tl reveal">
+            <p class="tl__year">2022</p>
+            <div class="tl__body">
+              <h3>La IA se vuelve interfaz</h3>
+              <p>ChatGPT alcanza cientos de millones de usuarios en meses. La inferencia se centraliza en gigawatts de centros de datos y, a la vez, aparecen los primeros modelos abiertos competitivos.</p>
+            </div>
+          </li>
+          <li class="tl reveal">
+            <p class="tl__year">Hoy</p>
+            <div class="tl__body">
+              <h3>La inferencia regresa a casa</h3>
+              <p>Llama, Mistral, Qwen y Phi demuestran que 7B–70B parámetros cuantizados corren en hardware de 1.000–3.000 €. Ollama y llama.cpp normalizan el despliegue local: lo que era un centro de datos, hoy es un proceso en tu terminal.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====== HARDWARE ====== -->
+    <section class="section" id="hardware">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Hardware</p>
+          <h2>Qué necesitas de verdad.</h2>
+          <p class="section__sub">Tres niveles según lo que ya tengas en casa. No necesitas un clúster; necesita saber que tu hardware ya sirve.</p>
+        </div>
+        <div class="people">
+          <article class="person reveal">
+            <figure class="person__media">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop" alt="Portátil con código sobre un escritorio luminoso" width="800" height="533" loading="lazy" decoding="async" />
+            </figure>
+            <h3>Portátil actual</h3>
+            <p class="person__role">8–16 GB RAM · CPU/iGPU</p>
+            <p class="person__bio">Modelos 3B–8B cuantizados a 4 bits con llama.cpp u Ollama. Suficiente para resúmenes, traducción y asistencia de código. 10–30 tokens/s en Apple Silicon.</p>
+          </article>
+          <article class="person reveal reveal--d1">
+            <figure class="person__media">
+              <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?q=80&w=800&auto=format&fit=crop" alt="Tarjeta gráfica GPU sobre fondo oscuro" width="800" height="533" loading="lazy" decoding="async" />
+            </figure>
+            <h3>GPU dedicada</h3>
+            <p class="person__role">12–24 GB VRAM</p>
+            <p class="person__bio">Modelos 13B–34B completamente en VRAM. Latencia mínima y throughput alto para batching. El punto dulce calidad/precio del despliegue local.</p>
+          </article>
+          <article class="person reveal reveal--d2">
+            <figure class="person__media">
+              <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=800&auto=format&fit=crop" alt="Monitor con código y gafas sobre un escritorio" width="800" height="533" loading="lazy" decoding="async" />
+            </figure>
+            <h3>Workstation</h3>
+            <p class="person__role">48–128 GB RAM / multi-GPU</p>
+            <p class="person__bio">Modelos 70B cuantizados, MoE grandes y fine-tuning ligero (LoRA). Para equipos que necesitan privacidad por cumplimiento sin perder capacidad.</p>
+          </article>
+          <article class="person reveal reveal--d3">
+            <figure class="person__media">
+              <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop" alt="Pantalla con código fuente en un editor" width="800" height="533" loading="lazy" decoding="async" />
+            </figure>
+            <h3>El stack de software</h3>
+            <p class="person__role">llama.cpp · Ollama · LM Studio</p>
+            <p class="person__bio">Formato GGUF para pesos cuantizados, runtime en C++ sin dependencias y servidor compatible con la API de OpenAI en un comando. Todo open source, todo auditable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== EMPEZAR ====== -->
+    <section class="section section--gray" id="empezar">
+      <div class="container citas">
+        <div class="citas__intro reveal">
+          <p class="eyebrow">Empezar</p>
+          <h2>Un comando<br />y ya está.</h2>
+          <p class="section__sub">Con Ollama instalado, <code>ollama run llama3.2</code> descarga y ejecuta un modelo en tu máquina. Esta web es demo de frontend: el formulario no envía datos a ningún sitio — porque esa es exactamente la idea.</p>
+          <div class="citas__meta">
+            <p><strong>Requisito mínimo</strong> 8 GB de RAM libre</p>
+            <p><strong>Tiempo de setup</strong> &lt; 10 minutos</p>
+            <p><strong>Coste</strong> 0 € por token, para siempre</p>
+          </div>
+        </div>
+        <form class="form reveal reveal--d1" id="formCita" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="servicio">Tu hardware</label>
+            <select id="servicio" name="servicio" required>
+              <option value="">Selecciona una opción</option>
+              <option>Portátil (8–16 GB RAM)</option>
+              <option>GPU dedicada (12 GB+ VRAM)</option>
+              <option>Workstation / servidor</option>
+              <option>Aún no lo sé</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mensaje">¿Para qué quieres la IA local? (opcional)</label>
+            <textarea id="mensaje" name="mensaje" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn--accent">Comprobar viabilidad</button>
+          <p class="form__note">Demo de frontend: los datos no salen del navegador. Como en la vida real.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>LocalIA · Despliegue de modelos de lenguaje en hardware propio</p>
+        <p class="footer__fine">Contenido divulgativo. Imágenes de Unsplash. © 2026</p>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status">Solicitud recibida.</div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

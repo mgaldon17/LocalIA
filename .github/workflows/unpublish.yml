@@ -1,0 +1,56 @@
+name: Unpublish landing (take site offline)
+
+# Manual only — replaces the live site with the "Unpublished page" so the
+# Pages URL stops serving the landing.
+#
+# NOTE: this is a SOFT take-down. To fully disable GitHub Pages, go to
+#   Settings -> Pages -> "Unpublish site" / set Source to "None".
+# The API to disable Pages from Actions is not stable, so we don't automate it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "OFFLINE" to confirm taking the site down'
+        required: true
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-offline:
+    if: github.event.inputs.confirm == 'OFFLINE'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage offline page
+        run: |
+          mkdir -p _site
+          cp unpublish.html _site/index.html
+          cp styles.css _site/ 2>/dev/null || true
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload offline artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build-offline
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy offline page
+        id: deployment
+        uses: actions/deploy-pages@v4

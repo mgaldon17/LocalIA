@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalIA — En mantenimiento</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .status-page {
+      min-height: 100svh; display: grid; place-items: center; text-align: center;
+      padding: 40px 6%;
+    }
+    .status-page__inner { max-width: 560px; }
+    .status-page h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 18px 0 14px; }
+    .status-page p { color: var(--text-2); font-size: 1.1rem; }
+    .status-page__dot {
+      width: 14px; height: 14px; border-radius: 50%; background: #f59e0b;
+      display: inline-block; margin-right: 8px;
+      animation: blink 1.6s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .status-page__badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 8px 18px; font-size: 0.9rem; font-weight: 600;
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <main class="status-page">
+    <div class="status-page__inner">
+      <span class="status-page__badge"><span class="status-page__dot"></span> En mantenimiento</span>
+      <h1>Volvemos en breve.</h1>
+      <p>Estamos desplegando una nueva versión de LocalIA. La web volverá a estar disponible en cuanto termine el despliegue.</p>
+    </div>
+  </main>
+</body>
+</html>
