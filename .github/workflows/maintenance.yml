@@ -42,6 +42,7 @@ jobs:
           mkdir -p _site
           cp index.html styles.css _site/
           cp -r js _site/
+          cp -r assets _site/
           cp maintenance.html _site/index.html
           cp unpublish.html _site/ 2>/dev/null || true
           cp 404.html _site/ 2>/dev/null || true
@@ -67,6 +68,7 @@ jobs:
           mkdir -p _site
           cp index.html styles.css _site/
           cp -r js _site/
+          cp -r assets _site/
           cp maintenance.html unpublish.html _site/ 2>/dev/null || true
           cp 404.html _site/ 2>/dev/null || true
       - name: Configure Pages
@@ -80,28 +82,27 @@ jobs:
       - name: Re-deploy landing
         uses: actions/deploy-pages@v4
 
-  # ── schedule : weekly link-check, open an issue on failure (no deploy) ──
+  # ── schedule : weekly asset check, open an issue on failure (no deploy) ──
   link-check:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check external image URLs
+      - name: Verify local images referenced by index.html
         id: check
         run: |
-          fail=0
-          grep -oE 'https://images\.unsplash\.com/[^"]+' index.html | sort -u | while read -r url; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$url" || echo 000)
-            echo "$code  $url"
-            [ "$code" = "200" ] || fail=1
-          done
-          # Note: while-loop runs in a subshell; re-check to surface failure.
-          grep -oE 'https://images\.unsplash\.com/[^"]+' index.html | sort -u > /tmp/urls.txt
           bad=0
-          while read -r url; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$url" || echo 000)
-            [ "$code" = "200" ] || bad=1
-          done < /tmp/urls.txt
+          # Each src="assets/..." in index.html must exist and be a real image
+          grep -oE 'src="assets/[^"]+"' index.html | sed 's/src="//;s/"$//' | sort -u > /tmp/imgs.txt
+          while read -r path; do
+            if [ ! -s "$path" ]; then
+              echo "MISSING: $path"; bad=1
+            elif ! file "$path" | grep -qiE 'image|JPEG|PNG|WebP'; then
+              echo "NOT AN IMAGE: $path"; bad=1
+            else
+              echo "OK: $path"
+            fi
+          done < /tmp/imgs.txt
           echo "bad=$bad" >> "$GITHUB_OUTPUT"
       - name: Open issue on failure
         if: steps.check.outputs.bad == '1'
@@ -111,7 +112,7 @@ jobs:
             github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: 'Weekly link-check: broken external image(s)',
-              body: 'The weekly scheduled link-check found at least one external image URL that did not return 200. See the workflow run logs.',
-              labels: ['broken-links']
+              title: 'Weekly asset check: missing or broken image(s)',
+              body: 'The weekly scheduled asset check found at least one image referenced by index.html that is missing or corrupted. See the workflow run logs.',
+              labels: ['broken-assets']
             })

@@ -46,6 +46,7 @@ jobs:
           mkdir -p _site
           cp index.html styles.css _site/
           cp -r js _site/
+          cp -r assets _site/
           # Maintenance/unpublish pages are promoted to index by their workflows
           cp maintenance.html unpublish.html _site/ 2>/dev/null || true
           # Custom 404 for Pages
